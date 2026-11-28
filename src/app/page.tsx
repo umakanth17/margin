@@ -20,6 +20,8 @@ import { formatCurrency, formatPercent, formatRoas } from "@/lib/currency";
 import { calculateUnitEconomics } from "@/lib/finance";
 import { useMargin } from "@/lib/store";
 
+const WHOP_PRODUCT_URL = "https://whop.com/vista-5675/margin-profit-os/";
+
 const FEATURES = [
   {
     icon: Calculator,
@@ -412,7 +414,7 @@ export default function LandingPage() {
               desc: "Essential profit calculation and scenario validation for new stores.",
               features: ["Profit calculator", "3 saved products", "Basic metrics", "CSV export"],
               cta: "Start Free",
-              href: "/calculator",
+              href: WHOP_PRODUCT_URL,
               featured: false,
             },
             {
@@ -427,7 +429,7 @@ export default function LandingPage() {
                 "Order & expense management",
               ],
               cta: "Launch Starter Workspace",
-              href: "/register",
+              href: WHOP_PRODUCT_URL,
               featured: true,
             },
             {
@@ -442,7 +444,7 @@ export default function LandingPage() {
                 "Automated P&L reports",
               ],
               cta: "Get Started with Pro",
-              href: "/register",
+              href: WHOP_PRODUCT_URL,
               featured: false,
             },
           ].map((tier) => (
@@ -487,8 +489,10 @@ export default function LandingPage() {
                 </ul>
               </div>
 
-              <Link
+              <a
                 href={tier.href}
+                target="_blank"
+                rel="noopener noreferrer"
                 className={`inline-flex items-center justify-center rounded-xl px-5 py-3 text-sm font-bold transition-opacity hover:opacity-90 ${
                   tier.featured
                     ? "bg-[var(--color-accent)] text-[var(--color-on-accent)]"
@@ -496,7 +500,7 @@ export default function LandingPage() {
                 }`}
               >
                 {tier.cta}
-              </Link>
+              </a>
             </div>
           ))}
         </div>

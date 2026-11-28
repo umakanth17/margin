@@ -1,9 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
 import { Check } from "lucide-react";
 import { PublicFooter, PublicHeader } from "@/components/PublicChrome";
+
+const WHOP_PRODUCT_URL = "https://whop.com/vista-5675/margin-profit-os/";
 
 export default function PricingPage() {
   const [annual, setAnnual] = useState(true);
@@ -16,7 +17,7 @@ export default function PricingPage() {
       desc: "Core profit calculator and validation tools for new sellers.",
       features: ["Interactive Profit Calculator", "Up to 3 saved products", "Basic dashboard metrics", "CSV export"],
       cta: "Start Free",
-      href: "/calculator",
+      href: WHOP_PRODUCT_URL,
       featured: false,
     },
     {
@@ -31,7 +32,7 @@ export default function PricingPage() {
         "Excel & Printable P&L Reports",
       ],
       cta: "Start Starter Plan",
-      href: "/billing",
+      href: WHOP_PRODUCT_URL,
       featured: true,
     },
     {
@@ -46,7 +47,7 @@ export default function PricingPage() {
         "Automated Weekly/Monthly Reports",
       ],
       cta: "Upgrade to Pro",
-      href: "/billing",
+      href: WHOP_PRODUCT_URL,
       featured: false,
     },
   ];
@@ -116,8 +117,10 @@ export default function PricingPage() {
                   ))}
                 </ul>
               </div>
-              <Link
+              <a
                 href={tier.href}
+                target="_blank"
+                rel="noopener noreferrer"
                 className={`inline-flex items-center justify-center rounded-xl px-5 py-3 text-sm font-bold ${
                   tier.featured
                     ? "bg-[var(--color-accent)] text-[var(--color-on-accent)]"
@@ -125,7 +128,7 @@ export default function PricingPage() {
                 }`}
               >
                 {tier.cta}
-              </Link>
+              </a>
             </div>
           ))}
         </div>

@@ -8,6 +8,8 @@ import { formatCurrency } from "@/lib/currency";
 import { useMargin } from "@/lib/store";
 import type { BillingCycle, PlanTier } from "@/lib/types";
 
+const WHOP_PRODUCT_URL = "https://whop.com/vista-5675/margin-profit-os/";
+
 const PLANS: Array<{
   tier: PlanTier;
   name: string;
@@ -148,18 +150,18 @@ export default function BillingPage() {
                   </ul>
                 </div>
 
-                <button
-                  type="button"
-                  disabled={isCurrent}
-                  onClick={() => selectPlan(p.tier)}
-                  className={`w-full rounded-xl px-4 py-2.5 text-xs font-bold ${
+                <a
+                  href={WHOP_PRODUCT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`w-full inline-flex items-center justify-center rounded-xl px-4 py-2.5 text-xs font-bold cursor-pointer transition-opacity hover:opacity-90 ${
                     isCurrent
-                      ? "bg-white/20 cursor-default"
-                      : "bg-[var(--color-accent)] text-[var(--color-on-accent)] cursor-pointer hover:opacity-90"
+                      ? "bg-[var(--color-accent)] text-[var(--color-on-accent)]"
+                      : "bg-[var(--color-accent)] text-[var(--color-on-accent)]"
                   }`}
                 >
-                  {isCurrent ? "Current Plan" : `Switch to ${p.name}`}
-                </button>
+                  {isCurrent ? `Manage ${p.name} on Whop` : `Get ${p.name} on Whop`}
+                </a>
               </div>
             );
           })}
