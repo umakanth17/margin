@@ -1,0 +1,17 @@
+{
+  "mode": "yolo",
+  "depth": "standard",
+  "profile": "quality",
+  "runtime": "antigravity",
+  "workflow": {
+    "research": true,
+    "plan_check": true,
+    "verifier": true,
+    "ui_phase": true,
+    "nyquist_validation": true
+  },
+  "git": {
+    "branching_strategy": "none",
+    "commit_docs": true
+  }
+}
